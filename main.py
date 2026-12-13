@@ -40,6 +40,10 @@ def validate(review: str) -> str:
         raise ValueError("review must be 25 words or fewer")
     if not review.endswith("★★☆☆☆"):
         raise ValueError("review must close with its star rating")
+    # The joke is arithmetic: five stars minus three must land on
+    # the two filled stars the line closes with.
+    if review.count("★") != 2 or review.count("☆") != 3:
+        raise ValueError("closing rating must show two of five stars")
     return review
 
 
